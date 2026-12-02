@@ -1,0 +1,5 @@
+# fotos originais do iPhone (já convertidas para fotos/casos/)
+*.heic
+*.HEIC
+*.heif
+fotos/Caso */
