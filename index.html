@@ -142,7 +142,7 @@
     /* ===== Casos (antes/depois) ===== */
     .cases-bg { background: var(--sand); }
     .cases { display: grid; gap: 28px; }
-    @media (min-width: 720px) { .cases { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+    @media (min-width: 900px) { .cases { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
     .case { margin: 0; }
     .ba {
       --pos: 50%;
@@ -299,7 +299,7 @@
     <div class="wrap">
       <p class="eyebrow">Portfólio</p>
       <h2 class="section-title">Casos reais</h2>
-      <p class="section-lead">Arraste para comparar o antes e o depois.</p>
+      <p class="section-lead">Arraste a barra para comparar as etapas do tratamento.</p>
 
       <div class="cases">
         <!-- Para adicionar um caso, copie um <figure> inteiro e troque as fotos e textos -->
@@ -323,6 +323,17 @@
             <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois do clareamento">
           </div>
           <figcaption><strong>Clareamento</strong><span>Dentes mais claros e naturais</span></figcaption>
+        </figure>
+
+        <figure class="case">
+          <div class="ba">
+            <img class="after" src="fotos/casos/ortopedia1-durante.jpg" alt="Ortopedia: durante o tratamento, com aparelho ortopédico" loading="lazy" width="1400" height="1050">
+            <img class="before" src="fotos/casos/ortopedia1-antes.jpg" alt="Ortopedia: antes do tratamento" loading="lazy" width="1400" height="1050">
+            <span class="ba-tag l">Antes</span><span class="ba-tag r">Durante</span>
+            <div class="ba-handle" aria-hidden="true"></div>
+            <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e durante o tratamento ortopédico">
+          </div>
+          <figcaption><strong>Ortopedia</strong><span>Tratamento ortopédico na infância</span></figcaption>
         </figure>
 
         <!-- MODELO para novo caso (ex.: odontopediatria). Fotos 4:3, mesmo enquadramento. Descomente e troque:
