@@ -113,7 +113,7 @@
     .about-photo { grid-area: photo; }
     .about .facts { grid-area: facts; }
     .about-photo img {
-      width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%;
+      width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%;
       border-radius: var(--radius); box-shadow: -14px 14px 0 0 var(--sand);
     }
     .about p { color: var(--muted); margin: 0 0 14px; }
@@ -131,10 +131,10 @@
     .facts .ico svg { width: 18px; height: 18px; }
     @media (min-width: 820px) {
       .about-grid {
-        grid-template-columns: 0.9fr 1.1fr; column-gap: 64px; row-gap: 28px;
-        grid-template-areas: "photo text" "photo facts"; align-items: start;
+        grid-template-columns: 0.8fr 1.2fr; column-gap: 64px; row-gap: 48px;
+        grid-template-areas: "photo text" "facts facts"; align-items: center;
       }
-      .about-photo { position: sticky; top: 24px; }
+      .about .facts { grid-template-columns: 1fr 1fr; }
     }
 
     /* ===== Tratamentos ===== */
