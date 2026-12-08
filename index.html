@@ -153,15 +153,21 @@
     .service:nth-child(4) .dot { background: var(--terracotta); }
 
     /* ===== Casos (antes/depois) ===== */
-    .cases-bg { background: var(--sand); }
-    /* Esteira de casos (carrossel infinito) */
-    /* --per: casos inteiros no meio · --peek: quanto aparece do anterior/próximo nas pontas */
-    .carousel { position: relative; --per: 1; --gap: 14px; --peek: 30px; }
-    @media (min-width: 720px) { .carousel { --per: 2; --gap: 24px; --peek: 110px; } }
+    .cases-bg { background: var(--sand); overflow: hidden; }
+    /* Esteira de casos (carrossel infinito), ocupando a largura da tela (até 1600px).
+       --per: casos inteiros no meio · --card: largura de cada caso. O que sobra nas laterais mostra o anterior/próximo apagados. */
+    .carousel {
+      position: relative; --per: 1; --gap: 14px;
+      --w: min(100vw, 1600px); width: var(--w); margin-left: calc(50% - var(--w) / 2);
+      --card: calc(var(--w) - 2 * 30px - 2 * var(--gap));
+    }
+    @media (min-width: 720px) {
+      .carousel { --per: 2; --gap: 24px; --card: min(560px, calc((var(--w) - 3 * var(--gap) - 2 * 90px) / 2)); }
+    }
     .car-viewport { overflow: hidden; }
     .cases { display: flex; gap: var(--gap); will-change: transform; }
     .cases > .case {
-      flex: 0 0 calc((100% - 2 * var(--peek) - (var(--per) + 1) * var(--gap)) / var(--per)); min-width: 0;
+      flex: 0 0 var(--card); min-width: 0;
       opacity: .35; transition: opacity .45s ease;
     }
     .cases > .case.is-active { opacity: 1; }
@@ -176,8 +182,9 @@
     }
     .car-btn:hover { background: var(--accent); color: var(--accent-ink); }
     .car-btn svg { width: 20px; height: 20px; }
-    .car-btn.prev { left: 4px; } .car-btn.next { right: 4px; }
-    @media (min-width: 720px) { .car-btn.prev { left: 32px; } .car-btn.next { right: 32px; } }
+    /* setas na divisa entre o caso apagado e os do meio (--arrow-x vem do JS) */
+    .car-btn.prev { left: calc(var(--arrow-x, 30px) - 23px); }
+    .car-btn.next { right: calc(var(--arrow-x, 30px) - 23px); }
     .case { margin: 0; }
     .ba {
       --pos: 50%;
@@ -486,9 +493,12 @@
       track.prepend(track.lastElementChild);
 
       const per = () => parseInt(getComputedStyle(carousel).getPropertyValue("--per")) || 1;
-      const peek = () => parseFloat(getComputedStyle(carousel).getPropertyValue("--peek")) || 0;
+      const viewport = carousel.querySelector(".car-viewport");
       const cardW = () => track.firstElementChild.getBoundingClientRect().width;
-      const step = () => cardW() + parseFloat(getComputedStyle(track).columnGap || 0);
+      const gap = () => parseFloat(getComputedStyle(track).columnGap || 0);
+      const step = () => cardW() + gap();
+      // quanto aparece do caso anterior/próximo: a sobra da largura, dividida entre os dois lados
+      const peek = () => (viewport.clientWidth - per() * cardW() - (per() + 1) * gap()) / 2;
       const base = () => peek() - cardW(); // anterior aparece só um pedaço na ponta esquerda
 
       const slide = (x, animate) => {
@@ -532,15 +542,14 @@
         const i = [...track.children].indexOf(card);
         i === 0 ? prev() : next();
       });
-      addEventListener("resize", () => { slide(base(), false); markActive(1); });
-
-      // setas na altura do meio da foto
+      // setas na altura do meio da foto e na divisa entre o caso apagado e os do meio
       const placeArrows = () => {
         const ba = track.querySelector(".ba");
         if (ba) carousel.style.setProperty("--arrow-top", ba.offsetHeight / 2 + "px");
+        carousel.style.setProperty("--arrow-x", peek() + gap() / 2 + "px");
       };
       placeArrows();
-      addEventListener("resize", placeArrows);
+      addEventListener("resize", () => { slide(base(), false); markActive(1); placeArrows(); });
     })();
 
     document.getElementById("ano").textContent = new Date().getFullYear();
