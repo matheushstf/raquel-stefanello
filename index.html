@@ -155,7 +155,7 @@
     /* ===== Casos (antes/depois) ===== */
     .cases-bg { background: var(--sand); }
     .cases { display: grid; gap: 28px; }
-    @media (min-width: 900px) { .cases { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+    @media (min-width: 720px) { .cases { grid-template-columns: repeat(2, 1fr); gap: 28px 24px; } }
     .case { margin: 0; }
     .ba {
       --pos: 50%;
@@ -271,7 +271,7 @@
       <div class="about-text">
         <p class="eyebrow">Sobre</p>
         <h2 class="section-title">Cuidado que acompanha a vida toda</h2>
-        <p>Sou cirurgiã-dentista, especialista em Ortodontia e Odontopediatria, e acredito que um sorriso saudável começa com prevenção e cuidado individualizado.</p>
+        <p>Sou cirurgiã-dentista, especialista em Ortodontia e Odontopediatria, e acredito que um sorriso saudável começa com prevenção e cuidado individualizado. Minha paixão é a ortodontia infantil.</p>
         <p>Meu trabalho é voltado à promoção da saúde bucal, com atendimentos personalizados, acompanhamento infantil, tratamentos ortodônticos, limpezas profissionais e orientações de higiene oral, sempre respeitando as necessidades de cada paciente.</p>
         <p>Meu propósito é proporcionar saúde, bem-estar e autoestima, incentivando hábitos saudáveis para toda a vida.</p>
       </div>
@@ -320,6 +320,17 @@
       <p class="section-lead">Arraste a barra para comparar as etapas do tratamento.</p>
 
       <div class="cases">
+        <figure class="case">
+          <div class="ba">
+            <img class="after" src="fotos/casos/mordida1-depois.jpg" alt="Mordida aberta: dentes da frente se tocando após o tratamento" loading="lazy" width="1400" height="1042">
+            <img class="before" src="fotos/casos/mordida1-antes.jpg" alt="Mordida aberta: dentes da frente sem contato antes do tratamento" loading="lazy" width="1400" height="1048">
+            <span class="ba-tag l">Antes</span><span class="ba-tag r">Depois</span>
+            <div class="ba-handle" aria-hidden="true"></div>
+            <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da correção da mordida aberta">
+          </div>
+          <figcaption><strong>Ortodontia infantil</strong><span>Correção de mordida aberta</span></figcaption>
+        </figure>
+
         <!-- Para adicionar um caso, copie um <figure> inteiro e troque as fotos e textos -->
         <figure class="case">
           <div class="ba">
