@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- TROCAR: título e descrição aparecem no Google e na prévia do link no WhatsApp -->
   <title>Dra. Raquel Stefanello · Cirurgiã-Dentista</title>
-  <meta name="description" content="Dra. Raquel Stefanello, cirurgiã-dentista especialista em Ortodontia e Odontopediatria (CRO/RS 27864). Atendimento em Xangri-lá, Litoral Norte do RS. Agende pelo WhatsApp.">
+  <meta name="description" content="Dra. Raquel Stefanello, cirurgiã-dentista especialista em Ortodontia e Odontopediatria (CRO/RS 27864). Atendimento no Litoral Norte do RS: Capão da Canoa e Xangri-lá. Agende pelo WhatsApp.">
   <meta property="og:title" content="Dra. Raquel Stefanello · Cirurgiã-Dentista">
-  <meta property="og:description" content="Ortodontia e Odontopediatria em Xangri-lá/RS.">
+  <meta property="og:description" content="Ortodontia e Odontopediatria no Litoral Norte do RS: Capão da Canoa e Xangri-lá.">
   <meta property="og:type" content="website">
   <!-- Depois de publicar, descomente com o endereço completo da foto:
   <meta property="og:image" content="https://SEU-ENDERECO/fotos/perfil.jpg"> -->
@@ -196,13 +196,9 @@
     .disclaimer { font-size: 13px; color: var(--muted); margin: 28px 0 0; text-align: center; }
 
     /* ===== Local ===== */
-    .place-grid { display: grid; gap: 20px; }
-    @media (min-width: 820px) { .place-grid { grid-template-columns: 1fr 1fr; } }
-    .map {
-      border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
-      background: var(--sand); min-height: 300px;
-    }
-    .map iframe { display: block; width: 100%; height: 100%; min-height: 300px; border: 0; filter: saturate(.85) sepia(.12); }
+    .place-card { max-width: 620px; }
+    .place-card .btn { margin-top: 22px; }
+    @media (max-width: 560px) { .place-card .btn { width: 100%; } }
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
     .card h3 { font-size: 22px; margin-bottom: 12px; }
     .card p { margin: 0 0 18px; color: var(--muted); }
@@ -294,7 +290,7 @@
         </li>
         <li>
           <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></span>
-          <div><strong>Atendimento em Xangri-lá</strong><span>Litoral Norte · RS</span></div>
+          <div><strong>Atendimento no Litoral Norte</strong><span>Capão da Canoa e Xangri-lá · RS</span></div>
         </li>
       </ul>
     </div>
@@ -381,25 +377,18 @@
     <div class="wrap">
       <p class="eyebrow">Atendimento</p>
       <h2 class="section-title">Onde me encontrar</h2>
-      <p class="section-lead">Atendo em Xangri-lá, com hora marcada. Agende pelo WhatsApp.</p>
-      <div class="place-grid">
-        <div class="card">
-          <h3>Xangri-lá</h3>
-          <p>Avenida Paraguassu, 2232<br>Centro · Xangri-lá/RS</p>
-          <ul class="hours">
-            <li><span>Segunda a sexta</span><span>9h às 12h · 13h30 às 18h30</span></li>
-            <li><span>Sábado e domingo</span><span>Fechado</span></li>
-          </ul>
-          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Paraguassu+2232+Centro+Xangri-l%C3%A1+RS" target="_blank" rel="noopener" style="margin-top:18px">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
-            Como chegar
-          </a>
-        </div>
-        <div class="map">
-          <iframe src="https://www.google.com/maps?q=Avenida+Paraguassu+2232+Centro+Xangri-l%C3%A1+RS&amp;z=16&amp;output=embed"
-                  title="Mapa: localização do consultório em Xangri-lá" loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        </div>
+      <p class="section-lead">Atendimento no Litoral Norte do RS, com horário marcado.</p>
+      <div class="card place-card">
+        <h3>Litoral Norte · RS</h3>
+        <p>Capão da Canoa e Xangri-lá</p>
+        <ul class="hours">
+          <li><span>Segunda a sexta</span><span>9h às 12h · 13h30 às 18h30</span></li>
+          <li><span>Sábado e domingo</span><span>Fechado</span></li>
+        </ul>
+        <a class="btn btn-primary" data-whats href="https://wa.me/555192435225" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          Agende sua consulta pelo WhatsApp
+        </a>
       </div>
     </div>
   </section>
