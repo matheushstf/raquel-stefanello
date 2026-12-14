@@ -235,7 +235,7 @@
     .card p { margin: 0 0 18px; color: var(--muted); }
     .place-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 16px; margin-bottom: 12px; }
     .place-head h3 { margin: 0; }
-    .status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
+    .status { display: inline-flex; padding: 4px; }
     .status[hidden] { display: none; }
     .status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #a9a29c; }
     .status.is-open::before { background: #2fae5b; box-shadow: 0 0 0 4px rgba(47,174,91,.18); }
@@ -439,7 +439,7 @@
       <div class="card place-card">
         <div class="place-head">
           <h3>Litoral Norte · RS</h3>
-          <span class="status" data-status hidden></span>
+          <span class="status" data-status role="img" hidden></span>
         </div>
         <p>Capão da Canoa e Xangri-lá</p>
         <ul class="hours">
@@ -499,7 +499,8 @@
       const el = document.querySelector("[data-status]");
       const aberto = estaAtendendo(new Date());
       el.classList.toggle("is-open", aberto);
-      el.textContent = aberto ? "Atendendo agora" : "Fora do horário";
+      el.title = aberto ? "Atendendo agora" : "Fora do horário";
+      el.setAttribute("aria-label", el.title);
       el.hidden = false;
     };
     atualizaStatus();
